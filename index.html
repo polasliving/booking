@@ -761,7 +761,9 @@ const hdRO = new ResizeObserver(es => es.forEach(e => drawHd(e.target)));
 function decorate() { document.querySelectorAll(".hd").forEach(el => { drawHd(el); hdRO.observe(el); }); }
 document.fonts && document.fonts.ready.then(() => decorate());
 
-render();
+/* LINE 圖文選單直達：?go=order｜deco｜teach｜other */
+const go = new URLSearchParams(location.search).get("go");
+if (Object.prototype.hasOwnProperty.call(FLOWS, go)) start(go); else render();
 </script>
 </body>
 </html>
